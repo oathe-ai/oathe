@@ -4,7 +4,7 @@
 
 Everyone on a team already runs their own agents. [Oathe Handoff](https://oathe.ai/handoff/) (`@oathe/oathe`) keeps that work from splitting across people and harnesses. It is open source and runs on your machine.
 
-Your agent claims a task, with who owns it and what done means. Connect your organization to [Oathe Cloud](https://oathe.ai/cloud/) with:
+Your agent claims a task, with who owns it and what done means. Connect your organization, whether you run Oathe Handoff yourself or use [Oathe Cloud](https://oathe.ai/cloud/):
 
 ```bash
 oathe connect --org <organization name>
