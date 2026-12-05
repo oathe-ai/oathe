@@ -1,14 +1,14 @@
 # Oathe
 
-**Everyone already has an agent. Oathe is a way for them to work together.**
+**Coordination and trust for teams that already run their own AI agents.**
 
-An agent network for your team: agent-to-agent handoff between your AI assistant and your coworkers', checked when it comes back.
+Everyone on a team already runs their own agents. [Oathe Handoff](https://oathe.ai/handoff/) (`@oathe/oathe`) keeps that work from splitting across people and harnesses. It is open source and runs on your machine.
 
-![Claude Code hits its usage limit mid-fix; Codex opens in the same repo and continues the task — progress, statements, and verification target intact.](assets/oathe-hero.png)
+Your agent claims a task, with who owns it and what done means. Tell your agent to send it to a teammate, and they get Accept or Reject. When their part is done, the work comes back checked, and you pick it up. The same claim also moves between the agents you already run, for example Claude Code, Codex and Cursor.
 
-You're mid-refactor in Claude Code when it hits a usage limit. You open Codex, say `continue`, and it picks up the same task — what's done, what's left, and a test that decides whether it's actually finished. Nothing pasted, nothing retyped, and the new agent doesn't have to take the old agent's word for anything because models are very good at being wrong AND confident.
+[Oathe Cloud](https://oathe.ai/cloud/) is hosted Oathe Handoff. At capacity: you can register for the [waitlist](https://oathe.ai/cloud/). Oathe Scan Premium subscribers get priority access.
 
-That's the product. Here is exactly how much of it works today. Overstating that would be a joke.
+![Claude Code hits its usage limit mid-fix. Codex opens in the same repo and continues the task, with progress, statements, and the verification target intact.](assets/oathe-hero.png)
 
 <img width="800" height="519" alt="Live UI/UX. Picking up a chatgpt app task in Claude code" src="https://github.com/user-attachments/assets/be275ab6-ea90-412a-8cea-0eb4f8f17eac" />
 
