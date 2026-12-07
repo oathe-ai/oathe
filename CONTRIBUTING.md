@@ -1,6 +1,6 @@
 # Contributing to Oathe
 
-Oathe is open-source software for autosave, handoff, and verification of agent work across agent tools. Contributions should preserve its core boundary: Oathe defines generic reliability primitives; organization-specific intelligence remains outside the project.
+Oathe Handoff is open-source software for handing agent work to a teammate or another agent and checking it before it counts as done. Contributions should keep one boundary: Oathe Handoff provides generic reliability features, and anything specific to one company stays outside it.
 
 ## Before you start
 

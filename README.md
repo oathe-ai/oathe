@@ -4,21 +4,21 @@
 
 Everyone on a team already runs their own agents. [Oathe Handoff](https://oathe.ai/handoff/) (`@oathe/oathe`) keeps that work from splitting across people and harnesses. It is open source and runs on your machine.
 
-Your agent claims a task, with who owns it and what done means. Connect your organization, whether you run Oathe Handoff yourself or use [Oathe Cloud](https://oathe.ai/cloud/):
+Your agent takes a task, and we record who owns it and what done means. Connect your organization, whether you run Oathe Handoff yourself or use [Oathe Cloud](https://oathe.ai/cloud/):
 
 ```bash
 oathe connect --org <organization name>
 ```
 
-Then tell your agent to send it to a teammate, and they get Accept or Reject. When their part is done, the work comes back checked, and you pick it up. The same claim also moves between the agents you already run, for example Claude Code, Codex and Cursor.
+Then tell your agent to send it to a teammate, and they get Accept or Reject. When their part is done, the work comes back checked, and you pick it up. The same task also moves between the agents you already run, for example from Claude Code to Codex. Assistants that work for you around the clock, like Grok Bot or Muse, can get an Oathe login and take and hand back tasks the same way.
 
-![A claim moving between the agents you already run, for example Claude Code to Codex.](assets/oathe-hero.png)
+![A task moving between the agents you already run, for example Claude Code to Codex.](assets/oathe-hero.png)
 
-A claim moving between the agents you already run, for example Claude Code to Codex.
+A task moving between the agents you already run, for example Claude Code to Codex.
 
-<img width="800" height="519" alt="A claim moving between the agents you already run, picking up a ChatGPT app task in Claude Code." src="https://github.com/user-attachments/assets/be275ab6-ea90-412a-8cea-0eb4f8f17eac" />
+<img width="800" height="519" alt="A task moving between the agents you already run, picking up a ChatGPT app task in Claude Code." src="https://github.com/user-attachments/assets/be275ab6-ea90-412a-8cea-0eb4f8f17eac" />
 
-A claim moving between the agents you already run, picking up a ChatGPT app task in Claude Code.
+A task moving between the agents you already run, picking up a ChatGPT app task in Claude Code.
 
 [Oathe Cloud](https://oathe.ai/cloud/) is hosted Oathe Handoff. At capacity: you can register for the [waitlist](https://oathe.ai/cloud/). Oathe Scan Premium subscribers get priority access.
 
@@ -37,7 +37,7 @@ cd your-project
 claude              # a normal session — the board is in it; nothing auto-resumes
 ```
 
-Ctrl-C anytime. Open `codex` in the same folder and it's the same board and the same claims.
+Ctrl-C anytime. Open `codex` in the same folder and it's the same task list.
 When a session dies, continue reopens the task where it lived in your default agent. On macOS,
 init also adds a small bar at the top of your screen. It shows verdicts, and a click shows
 your tasks (`oathe notch --welcome` replays its tour).
@@ -47,76 +47,71 @@ technical reference: [docs/PACKAGE.md](docs/PACKAGE.md).
 
 ## What gets saved
 
-most agent tools save transcripts today. 
-when projects are getting bigger and bigger this is insufficient.
-long-running systems are juggling so many tasks that the model loses attention.
-oathe goes up a layer of abstraction:
+Most agent tools save a transcript when a session ends. That stops helping once a task takes more than one session, or more than one person. We save the task itself:
 
 | Saved | Why it matters |
 | --- | --- |
 | The task and who owns it | The next agent continues *assigned work*, not the last sentence someone typed |
-| Progress and evidence | no grep, proper evidence and agent trajectory analysis to **make sure agents are DOING what they SAY they're doing** |
-| The definition of done | assigned before agent work starts, so it can't quietly drift |
+| Progress and evidence | We compare what an agent did with what it said it did |
+| What done means | Written down before an agent starts, so it can't quietly change |
 
-Model context is a cache. Attention is everything.
-
-If a session dies, the task, its statements, and its evidence are still on the board for the next attempt. It never pretends to recover an agent's hidden reasoning.
+If a session dies, the task, its progress notes and its evidence are still on your task list for whichever agent takes over. We don't try to recover an agent's hidden reasoning.
 
 ## How a handoff works
 
 ```text
-task claimed
+task taken
   → attempt 1 (Claude Code) works in a scoped workspace
-  → statement · statement · statement
+  → progress note · progress note · progress note
   → attempt 1 dies (crash, kill, rate limit, closed laptop)
   → task survives, still owned
-  → attempt 2 (Codex) picks the task up from the board: objective, statements, evidence
+  → attempt 2 (Codex) picks the task up from your task list: goal, progress, evidence
   → attempt 2 inspects the diff and reruns the test before trusting anything
-  → work completes; the agent files a completion statement + evidence report.
-  → a checker that didn't write the code verifies the agent did exactly what it states
-  → only then is the task settled
+  → work finishes; the agent files what it did and the evidence
+  → a checker that didn't write the code verifies the agent did what it says
+  → only then does the task count as done
 ```
 
-Two rules carry most of the weight:
+Two rules:
 
-1. **tasks outlive agent processes.** Death of an executing agent just creates a new attempt. tasks are durable.
-2. **No agent grades its own homework.** "Done" is a claim; verification by a non-author is what closes work.
+1. **A task outlives the agent working on it.** If that agent dies, a new one takes over.
+2. **No agent grades its own homework.** An agent says it's done, and a different agent checks before the task counts as finished.
 
 ## What Oathe is not
 
-- **Not an agent.** Claude Code, Codex, OpenClaw and friends keep their own prompts, tools, subagents, and UX. Oathe sits underneath.
-- **Not a model router.** Routers pick where a turn runs. Oathe preserves what work exists, what already happened, and what would finish it.
+- **Not an agent.** Claude Code, Codex, OpenClaw and friends keep their own prompts, tools, subagents, and UX. We don't replace them.
+- **Not a model router.** Routers pick where a turn runs. We keep track of what work exists, what already happened, and what would finish it.
 - **Not transcript sync.** No copying hidden state between vendors.
 - **Not a sandbox.** Oathe bounds and attributes attempt processes; compose it with your agent tool's sandbox or VM isolation for filesystem security.
-- **Not a memory product.** Transcripts are evidence, never the source of truth.
+- **Not a memory product.** We don't copy your conversation.
 
 ## Status
 
 Teammate handoff is live. [Oathe Cloud](https://oathe.ai/cloud/) is hosted Oathe Handoff. At capacity: you can register for the [waitlist](https://oathe.ai/cloud/).
 
-- **Working:** durable tasks and attempts, death-and-recovery (the task survives the session; the next session opens on it), non-author verification, cross-harness handoff (`continue`: same board, same claims, either harness), teammate handoff, workspace checkpoints, effect receipts.
+- **Working:** tasks that survive a dead session (the next session opens on them), checks by a different agent, handoff between agents with `continue` (same task list, either agent), teammate handoff, workspace checkpoints, and no double sends on a retry.
 - **Designed:** the reliability benchmark, per-harness drift monitors (docs, install, and live lanes, proven on a developer machine against Claude Code, Codex, and Cursor; the scheduled workflows run in this repository).
 - **Planned:** automatic pickup of interrupted work, third-party conformance.
 
 ## Under the hood
 
-A small package plus a Postgres schema that carries the invariants. The database is deliberately load-bearing: the rules that keep work safe (one current attempt per task, receipts before effects, verification before settlement) are enforced where no caller can route around them. Adapters for each agent tool are thin; the database is strict.
+A small package plus a Postgres schema. Postgres enforces the rules that keep work safe, so no caller can route around them. A task has one current attempt. A side effect is recorded before it runs. A task counts as done only after a check. Adapters for each agent tool are thin.
 
 ## CLI and MCP
 
-Claim work in-session through the `oathe_*` tools (or from the terminal):
+Your agent takes work in a session through the `oathe_*` tools. You can do the same from a terminal:
 
 ```bash
 oathe claim fix-login "users can sign in again"
 oathe note  fix-login "found the stale token check"
 oathe done  fix-login "guard rewritten, test added" src/auth.test.js
-oathe verify fix-login   # a NON-author engine judges it from your recorded session traces
-oathe ls                 # the board; `oathe uninstall` removes exactly what init recorded
+oathe verify fix-login   # a different engine checks it against your recorded session
+oathe ls                 # your task list; `oathe uninstall` removes exactly what init recorded
 ```
 
 ## Contributing
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). Substantial changes begin with a design issue. The most valuable first contribution is a reproducible failure-and-recovery scenario — if we claim a failure mode is handled, the repository should prove it.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). Substantial changes begin with a design issue. The most valuable first contribution is a reproducible failure-and-recovery scenario — if we say a failure mode is handled, the repository should prove it.
 
 Governance is in [GOVERNANCE.md](GOVERNANCE.md). Report security issues privately per [SECURITY.md](SECURITY.md).
 
