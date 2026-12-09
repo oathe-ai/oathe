@@ -4,11 +4,13 @@
 able to work on this codebase correctly. The version is `package.json`'s; each release's proof
 is in its notes and in `git log`.
 
-Oathe is an npm package that puts an **organizational spine under interactive AI coding
-sessions**: work is claimed before it is done, progress is recorded as statements, completion
-is asserted (never self-settled), and a **non-author verification lane actually settles or
-reopens work** by reading the agent's own session traces. It onboards every installed
-harness — Claude Code, Codex, Cursor — from one `oathe init`.
+Oathe Handoff (`@oathe/oathe`) is an npm package for teams that already run their own AI
+agents. Someone sends a task to a teammate, the teammate's agent does it, and a different
+agent checks it before it counts as done. Assistants that work around the clock, like Grok Bot
+or Muse, take and hand back tasks the same way. Underneath, an agent takes a task before it
+builds, records progress as it goes, and never closes its own work. A different agent reads
+the first agent's session traces and either confirms the task or reopens it. `oathe init`
+sets up every installed harness (for example Claude Code, Codex and Cursor) in one step.
 
 **Design authority:** the D0 interface doc + specs, and the oathe runtime/DDL (developed
 privately). The substrate DDL is vendored under `vendor/ddl/` (28 files, sha256-manifested);

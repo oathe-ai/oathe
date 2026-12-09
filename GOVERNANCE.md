@@ -1,6 +1,6 @@
 # Oathe governance
 
-Oathe is maintained as an independent open-source project. Authority is earned through sustained, reviewable contribution and is separated by responsibility.
+Oathe Handoff is open source and maintained by Oathe Inc. with outside contributors. Authority is earned through sustained, reviewable contribution and is separated by responsibility.
 
 ## Roles
 

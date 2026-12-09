@@ -4,12 +4,12 @@
     "name": "Oathe",
     "url": "https://oathe.ai"
   },
-  "description": "The Oathe marketplace: one plugin, the claim loop over the local database.",
+  "description": "Oathe Handoff for Claude Code: hand tasks to a teammate or another agent, and get them back checked.",
   "plugins": [
     {
       "name": "oathe",
       "source": "./plugin",
-      "description": "The Oathe claim loop: board at SessionStart, statements as you work, lease heartbeat at Stop, frame note before compaction.",
+      "description": "Handoff and verification for teams running their own AI agents. Your task list opens at session start, progress is recorded as you work, and a note is saved before compaction.",
       "homepage": "https://oathe.ai",
       "repository": "https://github.com/oathe-ai/oathe",
       "license": "Apache-2.0",
