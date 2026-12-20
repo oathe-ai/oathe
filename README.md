@@ -6,10 +6,6 @@ Everyone on a team already runs their own agents. [Oathe Handoff](https://oathe.
 
 Your agent takes a task, and we record who owns it and what done means. Connect your organization, whether you run Oathe Handoff yourself or use [Oathe Cloud](https://oathe.ai/cloud/):
 
-```bash
-oathe connect --org <organization name>
-```
-
 Then tell your agent to send it to a teammate, and they get Accept or Reject. When their part is done, the work comes back checked, and you pick it up. The same task also moves between the agents you already run, for example from Claude Code to Codex. Assistants that work for you around the clock, like Grok Bot or Muse, can get an Oathe login and take and hand back tasks the same way.
 
 ![A task moving between the agents you already run, for example Claude Code to Codex.](assets/oathe-hero.png)
